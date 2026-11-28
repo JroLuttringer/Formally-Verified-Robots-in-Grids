@@ -27,9 +27,17 @@
 
 <main>
   <section class="wrap intro">
+    <div class="intro-text">
     <h1>Results on luminous robots, found with AI.</h1>
     <p class="lede">Algorithms, impossibility proofs and open problems for small teams of mobile robots that see only their neighbours and talk through colored lights. For each result we say who did the work, the AI or the human, and how it was checked: by a computer, by a formal proof, or by a human reader.</p>
     <p class="lede-small">The models follow the classification of <a href="https://robots.app.bramas.fr">Quentin Bramas's results catalog</a>. Every result is a folder in the repository, with a <code>result.yml</code> file that this page reads.</p>
+    </div>
+    <aside class="sign" id="sign" aria-live="polite" hidden>
+      <div class="sign-band">Notice</div>
+      <div class="sign-digits" id="sign-digits"></div>
+      <div class="sign-text">days since the last<br>new result by AI</div>
+      <div class="sign-foot" id="sign-foot"></div>
+    </aside>
   </section>
 
   <section class="wrap tiles" id="tiles" aria-label="Key numbers"></section>

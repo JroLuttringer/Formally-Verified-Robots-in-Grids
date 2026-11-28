@@ -26,6 +26,7 @@
     REPO = d.repo;
     if (REPO) { const a = $('#gh-link'); a.href = REPO; a.hidden = false; }
     tiles();
+    sign();
     fillSelects();
     render();
     charts();
@@ -61,6 +62,32 @@
     ];
     $('#tiles').innerHTML = items.map(([v, l, c]) =>
       '<div class="tile"><div class="n ' + c + '">' + v + '</div><div class="l">' + l + '</div></div>').join('');
+  }
+
+  // ---------- "days since the last new result" sign
+  // A new result is any solved or partial result; its date is the `date` field of result.yml.
+  // The count uses the visitor's clock, so it goes up every day without a rebuild.
+  function sign() {
+    const day = (d) => { const [y, m, dd] = String(d).split('-').map(Number); return Date.UTC(y, m - 1, dd) / 864e5; };
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5;
+    const found = DATA.filter((r) => r.status !== 'open' && /^\d{4}-\d{2}-\d{2}$/.test(r.date))
+      .sort((a, b) => day(a.date) - day(b.date));
+    if (!found.length) return;
+    const last = found[found.length - 1];
+    const days = Math.max(0, today - day(last.date));
+    // record: the longest wait between two new results, or since the last one
+    let record = days;
+    for (let i = 1; i < found.length; i++) record = Math.max(record, day(found[i].date) - day(found[i - 1].date));
+    const str = String(days).padStart(3, '0');
+    const firstReal = str.length - String(days).length;
+    $('#sign-digits').innerHTML = [...str].map((c, i) => '<span' + (i < firstReal ? ' class="lead"' : '') + '>' + c + '</span>').join('');
+    const when = new Date(day(last.date) * 864e5).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+    $('#sign-foot').innerHTML = 'Last: <a href="#' + esc(last.id) + '">' + esc(last.model.robots + ' robots, ' + last.model.colors + ' colors') + '</a>, ' + esc(when) +
+      '<br>Record: ' + record + ' day' + (record === 1 ? '' : 's');
+    const el = $('#sign');
+    el.setAttribute('aria-label', days + ' days since the last new result by AI');
+    el.hidden = false;
   }
 
   // ---------- filters
