@@ -13,10 +13,11 @@ question:
   asks: "Theorem 3.5 states that this case is not solvable; the paper's 3-color algorithm was presented as optimal."
   before: "3 colors (upper bound), 3 colors claimed optimal"
   after: "2 colors (upper bound)"
-bounds:
-  quantity: colors
-  before: {lower: 3, upper: 3}   # lower bound as claimed by ICDCN'21 Thm 3.5
-  after: {lower: 2, upper: 2}    # 1 color is impossible (catalog: TCS2023-2-imp-1)
+bounds:                    # one entry per quantity improved: colors, robots or range
+  - quantity: colors
+    before: {lower: 3, upper: 3}   # lower bound as claimed by ICDCN'21 Thm 3.5
+    after: {lower: 2, upper: 2}    # 1 color is impossible (catalog: TCS2023-2-imp-1)
+    source: "3-color algorithm (Theorem 4.1) and the claimed 2-color impossibility (Theorem 3.5), ICDCN 2021; 1 color is impossible (catalog TCS2023-2-imp-1)"
 model:
   task: perpetual-exploration
   synchrony: fsync
@@ -39,7 +40,7 @@ people:
     github: JroLuttringer
     role: prompter
 human_involvement:
-  level: ai-led-human-guided
+  level: ai-only      # human-only | human-led-ai-assisted | joint | ai-led-human-guided | ai-only
   found_by: ai
   checked_by: [computer]
 proofs:

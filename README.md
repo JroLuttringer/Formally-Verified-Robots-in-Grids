@@ -31,18 +31,42 @@ results/<id>/
 | `result_type` | `algorithm`, `impossibility` or `open-problem`. |
 | `statement` | The exact claim. |
 | `question` | `source` (the paper that asks), `asks`, `before`, `after`. |
-| `bounds` | Numbers for the charts: `quantity` (e.g. `colors`), `before` and `after`, each with `lower` and `upper`. |
+| `bounds` | A list, one entry per quantity the result improves: `quantity` (`colors`, `robots` or `range`), `before` and `after` (each with `lower` and `upper`), and `source` (where "before" comes from). See below. |
 | `model` | The robot model, with the field names of [robots.app.bramas.fr](https://robots.app.bramas.fr) (`summary.json`): `synchrony`, `dimension`, `topology`, `chirality`, `opacity`, `colors-mode`, `range`, `robots`, `colors`. Plus `task`, `exclusive`, `adversary_rules`. |
 | `catalog_related` | Ids of related rows in Bramas's catalog. |
 | `ai` | `models` (the AI models used) and `tools`. |
 | `people` | Who prompted, guided or checked: `name`, `github`, `role`. |
-| `human_involvement` | `level` on the scale `human-only`, `human-led-ai-assisted`, `joint`, `ai-led-human-guided`, `ai-only`. `found_by`: `human`, `joint` or `ai`. `checked_by`: any of `ai`, `human`, `computer`, `formal-proof`. |
+| `human_involvement` | `level` on the scale below. `found_by`: `human`, `joint` or `ai`. `checked_by`: any of `ai`, `human`, `computer`, `formal-proof`. |
 | `proofs.human_readable` | `status` (`none`, `sketch`, `complete`), `reviewed_by_human` (true only once a named person has read it), `path`. |
 | `proofs.computer_check` | `status` (`none`, `partial`, `complete`), `path`, `command`. |
 | `proofs.formal` | `status` (`none`, `partial`, `complete`), `system` (Rocq, Pactole, Lean), `axioms`, `path`, `command`. |
 | `authors_informed` | Whether the authors of the original question know about the result. |
 | `files` | `algorithm` (rules file) and `simulator_link` (a text file with a robots.app.bramas.fr link). |
 | `help_wanted` | What is missing, so that others can pick it up. |
+
+### The human involvement scale
+
+| `level` | Meaning |
+|---|---|
+| `human-only` | No AI was used. |
+| `human-led-ai-assisted` | A human did the research; the AI helped with parts (code, search, writing). |
+| `joint` | Ideas and work came from both. |
+| `ai-led-human-guided` | The AI did the research; a human gave ideas or directions that changed the result. |
+| `ai-only` | The AI did the research, the proofs and the writing. A human only asked, prompted and made practical choices. |
+
+### Bounds, and what "saved" means
+
+`before` is the state of the art just before this result, with its `source`. `after` is the state of the art with it. For example, 5 robots on the infinite grid without chirality went from "2 to 12 colors" to "2 to 4 colors":
+
+```yaml
+bounds:
+  - quantity: colors
+    before: {lower: 2, upper: 12}
+    after: {lower: 2, upper: 4}
+    source: "12-color algorithm and 2-color lower bound, Bramas, Lafourcade, Devismes, DAM 2025"
+```
+
+The site computes the totals; nobody edits them by hand. "Colors saved" (or robots, or range) is the sum, over solved results, of `before.upper - after.upper`. A result that uses fewer robots adds an entry with `quantity: robots`. An impossibility proof raises `lower` and saves nothing, but it shrinks the open gap shown in the chart. A lower bound may go down when a published impossibility is refuted. The upper bound may not go up.
 
 `python tools/build_site.py --check` checks every `result.yml` (needs `pyyaml`). The GitHub Action runs it on every push, then builds and publishes the site.
 

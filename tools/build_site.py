@@ -31,6 +31,7 @@ REQUIRED = ['id', 'title', 'summary', 'status', 'result_type', 'date', 'statemen
             'human_involvement.checked_by', 'proofs.human_readable.status', 'proofs.computer_check.status',
             'proofs.formal.status', 'help_wanted']
 CHECKERS = ['ai', 'human', 'computer', 'formal-proof']
+QUANTITIES = ['colors', 'robots', 'range']
 
 
 def get(d, path):
@@ -60,6 +61,23 @@ def check(folder, r):
         p = get(r, k)
         if p and not os.path.exists(os.path.join(folder, p)):
             errs.append('%s points to a missing file: %s' % (k, p))
+    bounds = r.get('bounds') or []
+    if not isinstance(bounds, list):
+        errs.append('bounds must be a list (one entry per quantity)')
+        bounds = []
+    for b in bounds:
+        q = b.get('quantity')
+        if q not in QUANTITIES:
+            errs.append('bounds: quantity %r, expected one of %s' % (q, QUANTITIES))
+        for side in ('before', 'after'):
+            v = b.get(side) or {}
+            if not all(isinstance(v.get(k), int) for k in ('lower', 'upper')) or v['lower'] > v['upper']:
+                errs.append('bounds %s.%s needs integers lower <= upper' % (q, side))
+        # a lower bound may go down: that happens when a published impossibility is refuted
+        if not errs and b['after']['upper'] > b['before']['upper']:
+            errs.append('bounds %s: the upper bound "after" must not be larger than "before"' % q)
+        if not b.get('source'):
+            errs.append('bounds %s: say where "before" comes from (source)' % q)
     if get(r, 'proofs.formal.status') == 'complete' and not get(r, 'proofs.formal.system'):
         errs.append('a complete formal proof needs proofs.formal.system')
     return errs

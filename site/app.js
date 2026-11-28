@@ -7,7 +7,7 @@
     'fsync': 'FSYNC', 'ssync': 'SSYNC', 'async': 'ASYNC',
     'perpetual-exploration': 'perpetual exploration',
     'human-only': 'Human only', 'human-led-ai-assisted': 'Human-led, AI helps', 'joint': 'Joint',
-    'ai-led-human-guided': 'AI-led, human guides', 'ai-only': 'AI only',
+    'ai-led-human-guided': 'AI-led, human guides', 'ai-only': 'AI only, human prompts',
     'complete': 'complete', 'partial': 'partial', 'sketch': 'sketch', 'none': 'none',
   };
   const LEVELS = ['human-only', 'human-led-ai-assisted', 'joint', 'ai-led-human-guided', 'ai-only'];
@@ -21,7 +21,7 @@
 
   fetch('results.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const rank = { solved: 0, partial: 1, open: 2 };
-    const saved = (r) => (r.bounds ? r.bounds.before.upper - r.bounds.after.upper : 0);
+    const saved = (r) => (r.bounds || []).reduce((s, b) => s + b.before.upper - b.after.upper, 0);
     DATA = d.results.sort((a, b) => (rank[a.status] - rank[b.status]) || (saved(b) - saved(a)));
     REPO = d.repo;
     if (REPO) { const a = $('#gh-link'); a.href = REPO; a.hidden = false; }
@@ -51,11 +51,13 @@
     const open = DATA.filter((r) => r.status === 'open').length;
     const formal = DATA.filter((r) => r.proofs.formal.status === 'complete').length;
     const read = DATA.filter((r) => r.proofs.human_readable.reviewed_by_human).length;
-    const saved = DATA.filter((r) => r.status === 'solved' && r.bounds)
-      .reduce((s, r) => s + (r.bounds.before.upper - r.bounds.after.upper), 0);
+    // "saved": for each quantity, the sum over solved results of (upper bound before) - (upper bound after)
+    const saved = (q) => DATA.filter((r) => r.status === 'solved')
+      .reduce((s, r) => s + (r.bounds || []).filter((b) => b.quantity === q)
+        .reduce((t, b) => t + b.before.upper - b.after.upper, 0), 0);
     const items = [
       [n, 'results', ''], [solved, 'solved', ''], [open, 'open problems', ''],
-      [saved, 'colors saved', 'accent'], [formal, 'formal proofs', ''], [read, 'proofs read by a human so far', ''],
+      [saved('colors'), 'colors saved', 'accent'], [saved('robots'), 'robots saved', 'accent'], [formal, 'formal proofs', ''], [read, 'proofs read by a human so far', ''],
     ];
     $('#tiles').innerHTML = items.map(([v, l, c]) =>
       '<div class="tile"><div class="n ' + c + '">' + v + '</div><div class="l">' + l + '</div></div>').join('');
@@ -99,7 +101,7 @@
       ['key', m.robots + ' robots'], ['key', m.colors + ' colors'], ['', lab(m.topology)], ['', lab(m.chirality)],
       ['', lab(m.synchrony)], ['', 'range ' + m.range],
     ].map(([k, t]) => '<span class="chip ' + k + '">' + esc(t) + '</span>').join('');
-    const b = r.bounds;
+    const b = (r.bounds || [])[0];
     let bound = '';
     if (b) {
       bound = r.status === 'open'
@@ -180,10 +182,11 @@
   }
 
   function boundsChart() {
-    const rows = DATA.filter((r) => r.bounds);
+    const rows = [];
+    DATA.forEach((r) => (r.bounds || []).forEach((b) => rows.push({ r, b })));
     const W = 940, rowH = 46, top = 8, left = 260, right = 90;
     const H = top + rows.length * rowH + 28;
-    const maxV = Math.max(...rows.map((r) => r.bounds.before.upper)) + 1;
+    const maxV = Math.max(...rows.map((x) => x.b.before.upper)) + 1;
     const x = (v) => left + (v / maxV) * (W - left - right);
     const svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Colors needed before and after each result' });
     const grid = el('g', { class: 'grid' }, svg), axis = el('g', { class: 'axis' }, svg);
@@ -191,10 +194,10 @@
       el('line', { x1: x(v), x2: x(v), y1: top, y2: H - 22 }, grid);
       el('text', { x: x(v), y: H - 6, 'text-anchor': 'middle' }, axis).textContent = v;
     }
-    rows.forEach((r, i) => {
-      const b = r.bounds, cy = top + i * rowH + rowH / 2;
+    rows.forEach(({ r, b }, i) => {
+      const cy = top + i * rowH + rowH / 2;
       const g = el('g', {}, svg);
-      el('text', { x: 0, y: cy + 4, 'font-size': 13.5, fill: 'var(--ink)' }, g).textContent = shortName(r);
+      el('text', { x: 0, y: cy + 4, 'font-size': 13.5, fill: 'var(--ink)' }, g).textContent = shortName(r) + (b.quantity === 'colors' ? '' : ' (' + b.quantity + ')');
       // open gap between lower and upper bound
       if (b.after.upper > b.after.lower) {
         el('rect', { x: x(b.after.lower), y: cy - 6, width: x(b.after.upper) - x(b.after.lower), height: 12, rx: 3, fill: 'var(--accent-soft)' }, g);
@@ -209,8 +212,8 @@
         : (b.before.upper !== b.after.upper ? b.before.upper + ' → ' + b.after.upper : String(b.after.upper));
       el('text', { x: W - right + 14, y: cy + 4, 'font-size': 13, fill: 'var(--ink-2)' }, g).textContent = lbl;
       const hit = el('rect', { class: 'hit', x: 0, y: cy - rowH / 2, width: W, height: rowH }, svg);
-      const html = '<b>' + esc(r.title) + '</b><br>Before: ' + b.before.lower + ' to ' + b.before.upper + ' colors<br>After: ' +
-        b.after.lower + ' to ' + b.after.upper + ' colors';
+      const html = '<b>' + esc(r.title) + '</b><br>Before: ' + b.before.lower + ' to ' + b.before.upper + ' ' + esc(b.quantity) + '<br>After: ' +
+        b.after.lower + ' to ' + b.after.upper + ' ' + esc(b.quantity) + (b.source ? '<br><span style="opacity:.75">Before: ' + esc(b.source) + '</span>' : '');
       hit.addEventListener('mousemove', (e) => showTip(e, html));
       hit.addEventListener('mouseleave', hideTip);
     });

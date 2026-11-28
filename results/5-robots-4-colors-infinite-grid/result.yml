@@ -13,10 +13,11 @@ question:
   asks: "Section 7 asks for the smallest number of colors that 5 robots need."
   before: "12 colors (upper bound), 2 colors (lower bound)"
   after: "4 colors (upper bound), 2 colors (lower bound)"
-bounds:                    # number of colors; before = state of the art before this result
-  quantity: colors
-  before: {lower: 2, upper: 12}
-  after: {lower: 2, upper: 4}
+bounds:                    # one entry per quantity improved: colors, robots or range
+  - quantity: colors
+    before: {lower: 2, upper: 12}
+    after: {lower: 2, upper: 4}
+    source: "12-color algorithm and the 2-color lower bound (Theorem 1), both from Bramas, Lafourcade, Devismes, DAM 2025"
 model:                    # field names follow robots.app.bramas.fr (summary.json)
   task: perpetual-exploration
   synchrony: fsync
@@ -39,7 +40,7 @@ people:
     github: JroLuttringer
     role: prompter
 human_involvement:
-  level: ai-led-human-guided   # human-only | human-led-ai-assisted | joint | ai-led-human-guided | ai-only
+  level: ai-only      # human-only | human-led-ai-assisted | joint | ai-led-human-guided | ai-only
   found_by: ai                 # human | joint | ai
   checked_by: [computer, formal-proof]   # any of: ai, human, computer, formal-proof
 proofs:

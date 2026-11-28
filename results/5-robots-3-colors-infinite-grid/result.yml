@@ -12,10 +12,11 @@ question:
   asks: "Section 7 asks for the smallest number of colors that 5 robots need."
   before: "between 2 and 4 colors"
   after: "between 2 and 4 colors"
-bounds:
-  quantity: colors
-  before: {lower: 2, upper: 4}
-  after: {lower: 2, upper: 4}
+bounds:                    # one entry per quantity improved: colors, robots or range
+  - quantity: colors
+    before: {lower: 2, upper: 4}
+    after: {lower: 2, upper: 4}
+    source: "4-color algorithm (this repository) and the 2-color lower bound (DAM 2025, Theorem 1)"
 model:
   task: perpetual-exploration
   synchrony: fsync
@@ -37,7 +38,7 @@ people:
     github: JroLuttringer
     role: prompter
 human_involvement:
-  level: ai-led-human-guided
+  level: ai-only      # human-only | human-led-ai-assisted | joint | ai-led-human-guided | ai-only
   found_by: ai
   checked_by: [computer]
 proofs:
