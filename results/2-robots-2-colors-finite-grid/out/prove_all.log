@@ -1,0 +1,25 @@
+[   0.1s] F  finite part: all 55 grids 2<=m<=n<=11 explored from their start
+[   0.2s] A  generic step proved (8 cases)
+[   0.2s] B  row-1 step proved: both contact states lead to D(H,W,W-2)
+[   0.2s] C  start proved: first departure D(W,H,floor(H/2)-1)
+[  56.9s] K  bounce lemma matches simulation for all walls 3..80
+[  56.9s] T  thin m=3 n=2a+0: cycle L(1,) S(1, 2) S(1, 3) S(0, 1), turn 0, all inner rows crossed
+[  56.9s] T  thin m=3 n=2a+1: cycle L(1,) S(1, 2) S(1, 3) S(0, 1), turn 180, all inner rows crossed
+[  57.0s] T  thin m=4 n=2a+0: cycle L(1,) S(1, 2) S(1, 3) S(0, 1) L(2,), turn 180, all inner rows crossed
+[  57.0s] T  thin m=4 n=2a+1: cycle L(1,) S(1, 2) S(1, 3) S(0, 1) L(2,), turn 0, all inner columns crossed (n odd)
+[  57.0s] T  thin m=5 n=2a+0: cycle L(1,) S(1, 2) S(1, 3) S(0, 1) L(3,) L(2,), turn 0, all inner rows crossed
+[  57.1s] T  thin m=5 n=2a+1: cycle L(1,) S(1, 2) S(1, 3) S(0, 1) L(3,) L(2,), turn 180, all inner rows crossed
+[  57.1s] T  thin m=6 n=2a+0: cycle L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(4,) L(3,), turn 180, all inner rows crossed
+[  57.1s] T  thin m=6 n=2a+1: cycle L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(4,) L(3,), turn 0, all inner columns crossed (n odd)
+[  57.2s] T  thin m=7 n=2a+0: cycle L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(5,) L(4,) L(3,), turn 0, all inner rows crossed
+[  57.2s] T  thin m=7 n=2a+1: cycle L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(5,) L(4,) L(3,), turn 180, all inner rows crossed
+[  57.2s] T  thin m=8 n=2a+0: cycle L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(6,) L(5,) L(4,), turn 180, all inner rows crossed
+[  57.2s] T  thin m=8 n=2a+1: cycle L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(6,) L(5,) L(4,), turn 0, all inner columns crossed (n odd)
+[  57.3s] T  thin m=9 n=2a+0: cycle L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(7,) L(6,) L(5,) L(4,), turn 0, all inner rows crossed
+[  57.3s] T  thin m=9 n=2a+1: cycle L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(7,) L(6,) L(5,) L(4,), turn 180, all inner rows crossed
+[  57.3s] T  thin m=10 n=2a+0: cycle L(4,) L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(8,) L(7,) L(6,) L(5,), turn 180, all inner rows crossed
+[  57.4s] T  thin m=10 n=2a+1: cycle L(4,) L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(8,) L(7,) L(6,) L(5,), turn 0, all inner columns crossed (n odd)
+[  57.4s] T  thin m=11 n=2a+0: cycle L(4,) L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(9,) L(8,) L(7,) L(6,) L(5,), turn 0, all inner rows crossed
+[  57.4s] T  thin m=11 n=2a+1: cycle L(4,) L(3,) L(2,) L(1,) S(1, 2) S(1, 3) S(0, 1) L(9,) L(8,) L(7,) L(6,) L(5,), turn 180, all inner rows crossed
+[  57.4s] T2 two-line grids: exact cycle, both rows walked from x=0 to x=n-1
+[  57.4s] ALL CHECKS PASSED

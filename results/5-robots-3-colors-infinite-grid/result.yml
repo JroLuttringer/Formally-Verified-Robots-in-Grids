@@ -1,0 +1,57 @@
+id: 5-robots-3-colors-infinite-grid
+title: Can five robots explore the infinite grid with three colors?
+summary: Open. Turns need an adversary choice (proved), and two natural 3-color designs are ruled out by computer search.
+status: open
+result_type: open-problem
+date: 2026-11-28
+statement: >-
+  Is there an algorithm for 5 robots with 3 colors (FSYNC, visibility 1, no chirality) that
+  explores the infinite grid forever? Known: 2 colors are needed and 4 are enough.
+question:
+  source: "Q. Bramas, P. Lafourcade, S. Devismes. Infinite grid exploration with synchronous myopic robots without chirality. Discrete Applied Mathematics 375 (2025)."
+  asks: "Section 7 asks for the smallest number of colors that 5 robots need."
+  before: "between 2 and 4 colors"
+  after: "between 2 and 4 colors"
+bounds:
+  quantity: colors
+  before: {lower: 2, upper: 4}
+  after: {lower: 2, upper: 4}
+model:
+  task: perpetual-exploration
+  synchrony: fsync
+  dimension: 2d
+  topology: infinite-grid
+  chirality: without-chirality
+  opacity: opaque
+  colors-mode: modifiable-colors
+  range: 1
+  robots: 5
+  colors: 3
+  exclusive: true
+catalog_related: [unpublished-algo-2]
+ai:
+  models: [Claude Opus 5.5]
+  tools: [Claude Code, SAT solver (CaDiCaL via PySAT)]
+people:
+  - name: JroLuttringer
+    github: JroLuttringer
+    role: prompter
+human_involvement:
+  level: ai-led-human-guided
+  found_by: ai
+  checked_by: [computer]
+proofs:
+  human_readable:
+    status: sketch
+    reviewed_by_human: false
+    path: README.md
+  computer_check:
+    status: partial
+    path: search/
+  formal:
+    status: none
+authors_informed: false
+numbers: {}
+help_wanted:
+  - A 3-color algorithm, or a proof that none exists.
+  - Ideas in README.md (a pair whose back robot changes color while walking; another way to count).

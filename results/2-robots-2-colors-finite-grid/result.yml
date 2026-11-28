@@ -1,0 +1,64 @@
+id: 2-robots-2-colors-finite-grid
+title: Two robots with two colors explore every finite grid
+summary: An algorithm with 2 robots and 2 colors (visibility 1, common chirality) explores every finite grid forever, a case thought to be impossible.
+status: solved
+result_type: algorithm
+date: 2026-11-28
+statement: >-
+  Split-v2, a 27-rule algorithm for 2 robots with 2 colors and visibility range 1, started from a
+  configuration chosen for each grid, visits every node of every grid with at least 2 lines and
+  2 columns infinitely often, with no collision and no swap.
+question:
+  source: "Q. Bramas, P. Lafourcade, S. Devismes. Optimal exclusive perpetual grid exploration by luminous myopic opaque robots with common chirality. ICDCN 2021."
+  asks: "Theorem 3.5 states that this case is not solvable; the paper's 3-color algorithm was presented as optimal."
+  before: "3 colors (upper bound), 3 colors claimed optimal"
+  after: "2 colors (upper bound)"
+bounds:
+  quantity: colors
+  before: {lower: 3, upper: 3}   # lower bound as claimed by ICDCN'21 Thm 3.5
+  after: {lower: 2, upper: 2}    # 1 color is impossible (catalog: TCS2023-2-imp-1)
+model:
+  task: perpetual-exploration
+  synchrony: fsync
+  dimension: 2d
+  topology: finite-grid
+  chirality: with-chirality
+  opacity: opaque
+  colors-mode: modifiable-colors
+  range: 1
+  robots: 2
+  colors: 2
+  exclusive: true
+  adversary_rules: 0
+catalog_related: [TCS2023-2-algo-0, TCS2023-2-imp-2]
+ai:
+  models: [Claude Opus 5.5]
+  tools: [Claude Code]
+people:
+  - name: JroLuttringer
+    github: JroLuttringer
+    role: prompter
+human_involvement:
+  level: ai-led-human-guided
+  found_by: ai
+  checked_by: [computer]
+proofs:
+  human_readable:
+    status: sketch
+    reviewed_by_human: false
+    path: PROOF.md
+  computer_check:
+    status: complete
+    path: PROOF.md
+    command: cd tools && python prove_all.py
+  formal:
+    status: none
+authors_informed: true
+files:
+  algorithm: out/2-robots-2-colors-split-v2.web-algo
+  simulator_link: out/split_v2_url.txt
+numbers:
+  rules: 27
+help_wanted:
+  - A full human-readable proof (PROOF.md is a guide to the computer check).
+  - A formal proof in Rocq/Pactole or Lean.

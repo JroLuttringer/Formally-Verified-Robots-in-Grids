@@ -1,0 +1,70 @@
+id: 5-robots-4-colors-infinite-grid
+title: Five robots with four colors explore the infinite grid
+summary: Five luminous robots with 4 colors explore the infinite grid forever, without chirality; the previous best was 12 colors.
+status: solved            # solved | partial | open
+result_type: algorithm    # algorithm | impossibility | open-problem
+date: 2026-11-28
+statement: >-
+  In the model below, a 46-rule algorithm for 5 robots with 4 colors, started from a chosen
+  configuration, visits every node of the infinite grid infinitely often, with no collision and no
+  swap, against every adversary.
+question:
+  source: "Q. Bramas, P. Lafourcade, S. Devismes. Infinite grid exploration with synchronous myopic robots without chirality. Discrete Applied Mathematics 375 (2025)."
+  asks: "Section 7 asks for the smallest number of colors that 5 robots need."
+  before: "12 colors (upper bound), 2 colors (lower bound)"
+  after: "4 colors (upper bound), 2 colors (lower bound)"
+bounds:                    # number of colors; before = state of the art before this result
+  quantity: colors
+  before: {lower: 2, upper: 12}
+  after: {lower: 2, upper: 4}
+model:                    # field names follow robots.app.bramas.fr (summary.json)
+  task: perpetual-exploration
+  synchrony: fsync
+  dimension: 2d
+  topology: infinite-grid
+  chirality: without-chirality
+  opacity: opaque
+  colors-mode: modifiable-colors
+  range: 1
+  robots: 5
+  colors: 4
+  exclusive: true
+  adversary_rules: 1      # rules whose symmetric view lets the adversary pick the move
+catalog_related: [unpublished-algo-2]
+ai:
+  models: [Claude Opus 5.5]
+  tools: [Claude Code, SAT solver (CaDiCaL via PySAT), Rocq 9.1, Pactole]
+people:
+  - name: JroLuttringer
+    github: JroLuttringer
+    role: prompter
+human_involvement:
+  level: ai-led-human-guided   # human-only | human-led-ai-assisted | joint | ai-led-human-guided | ai-only
+  found_by: ai                 # human | joint | ai
+  checked_by: [computer, formal-proof]   # any of: ai, human, computer, formal-proof
+proofs:
+  human_readable:
+    status: complete           # none | sketch | complete
+    reviewed_by_human: false
+    path: paper/five-robots-four-colors.pdf
+  computer_check:
+    status: complete
+    path: PROOF.md
+    command: python prove_all.py 5-robots-4-colors.web-algo
+  formal:
+    status: complete           # none | partial | complete
+    system: Rocq 9.1, standalone and Pactole
+    axioms: none
+    path: coq/
+    command: bash coq/tools/install.sh && bash coq/tools/build.sh
+authors_informed: true
+files:
+  algorithm: 5-robots-4-colors.web-algo
+  simulator_link: simulator-link.txt
+numbers:
+  rules: 46
+  formal_lines_hand_written: 2823
+  formal_lines_generated: 18699
+help_wanted:
+  - A human reading of the proof in paper/ (14 pages, figures generated from the rules).
+  - Remove the one adversary-chosen rule (open question 1 of the paper).

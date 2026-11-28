@@ -1,0 +1,42 @@
+T: generic trip
+  T    a=a    b=b    -> orient 0 a=a + 2 b=b - 2 Bb=(2, 0) rounds=4a + 4b - 5 cover x0:True x1:True
+  T    branches end:1 nodes:134 theta:19  OK
+TA: small a (odd), symbolic b
+  TA   a=9    b=b    -> orient 0 a=11 b=b - 2 Bb=(2, 0) rounds=4b + 31 cover x0:True x1:True
+  TA   branches end:1 nodes:104 theta:19  OK
+  TA   a=11   b=b    -> orient 0 a=13 b=b - 2 Bb=(2, 0) rounds=4b + 39 cover x0:True x1:True
+  TA   branches end:1 nodes:112 theta:19  OK
+  TA   a=13   b=b    -> orient 0 a=15 b=b - 2 Bb=(2, 0) rounds=4b + 47 cover x0:True x1:True
+  TA   branches end:1 nodes:120 theta:19  OK
+  TA   a=15   b=b    -> orient 0 a=17 b=b - 2 Bb=(2, 0) rounds=4b + 55 cover x0:True x1:True
+  TA   branches end:1 nodes:128 theta:19  OK
+  TA   a=17   b=b    -> orient 0 a=19 b=b - 2 Bb=(2, 0) rounds=4b + 63 cover x0:True x1:True
+  TA   branches end:1 nodes:133 theta:19  OK
+  TA   a=19   b=b    -> orient 0 a=21 b=b - 2 Bb=(2, 0) rounds=4b + 71 cover x0:True x1:True
+  TA   branches end:1 nodes:134 theta:19  OK
+TB: small b (odd, >=5), symbolic a
+  TB   a=a    b=5    -> orient 0 a=a + 2 b=3 Bb=(2, 0) rounds=4a + 15 cover x0:True x1:True
+  TB   branches end:1 nodes:86 theta:19  OK
+  TB   a=a    b=7    -> orient 0 a=a + 2 b=5 Bb=(2, 0) rounds=4a + 23 cover x0:True x1:True
+  TB   branches end:1 nodes:94 theta:19  OK
+  TB   a=a    b=9    -> orient 0 a=a + 2 b=7 Bb=(2, 0) rounds=4a + 31 cover x0:True x1:True
+  TB   branches end:1 nodes:102 theta:19  OK
+  TB   a=a    b=11   -> orient 0 a=a + 2 b=9 Bb=(2, 0) rounds=4a + 39 cover x0:True x1:True
+  TB   branches end:1 nodes:110 theta:19  OK
+  TB   a=a    b=13   -> orient 0 a=a + 2 b=11 Bb=(2, 0) rounds=4a + 47 cover x0:True x1:True
+  TB   branches end:1 nodes:118 theta:19  OK
+  TB   a=a    b=15   -> orient 0 a=a + 2 b=13 Bb=(2, 0) rounds=4a + 55 cover x0:True x1:True
+  TB   branches end:1 nodes:126 theta:19  OK
+  TB   a=a    b=17   -> orient 0 a=a + 2 b=15 Bb=(2, 0) rounds=4a + 63 cover x0:True x1:True
+  TB   branches end:1 nodes:133 theta:19  OK
+  TB   a=a    b=19   -> orient 0 a=a + 2 b=17 Bb=(2, 0) rounds=4a + 71 cover x0:True x1:True
+  TB   branches end:1 nodes:134 theta:19  OK
+C: corner turn S(a,3)
+  corner -> orient 2 a=9 b=a - 4 Bb(frame)=(7, -1a - 5) rounds=22a + 73 OK
+  corner branches end:1 theta 20 nodes 447
+thresholds: T 19 TA 19 TB 19 C 20
+thresholds compatible with N0=38: True
+B: base case from the initial configuration, every branch reaches S(9, 29) (any orientation)
+  reached (0, 9, 29) at round 15238
+  base: terminals 1 nodes 12959 (all branches end in the target: graph check passed)
+ALL TRIP OBLIGATIONS OK

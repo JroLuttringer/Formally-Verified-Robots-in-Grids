@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luminous robots — results found with AI</title>
+<meta name="description" content="Algorithms, impossibility proofs and open problems for luminous mobile robots, found with AI, with a clear record of who did what and how each result is checked.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23f7f4ee'/%3E%3Ccircle cx='5' cy='8' r='2.6' fill='%23c2410c'/%3E%3Ccircle cx='11' cy='8' r='2.6' fill='%231c1b19'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="Home">
+      <svg viewBox="0 0 28 16" width="28" height="16" aria-hidden="true"><circle cx="6" cy="8" r="5" fill="var(--accent)"/><circle cx="20" cy="8" r="5" fill="var(--ink)"/></svg>
+      <span>Luminous robots</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#results">Results</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#contribute">Contribute</a>
+      <a id="gh-link" href="#" hidden>GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <h1>Results on luminous robots, found with AI.</h1>
+    <p class="lede">Algorithms, impossibility proofs and open problems for small teams of mobile robots that see only their neighbours and talk through colored lights. For each result we say who did the work, the AI or the human, and how it was checked: by a computer, by a formal proof, or by a human reader.</p>
+    <p class="lede-small">The models follow the classification of <a href="https://robots.app.bramas.fr">Quentin Bramas's results catalog</a>. Every result is a folder in the repository, with a <code>result.yml</code> file that this page reads.</p>
+  </section>
+
+  <section class="wrap tiles" id="tiles" aria-label="Key numbers"></section>
+
+  <section class="wrap" id="results" aria-labelledby="results-h">
+    <div class="section-head">
+      <h2 id="results-h">Results</h2>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <form class="filters" id="filters" onsubmit="return false">
+      <div class="seg" role="radiogroup" aria-label="Status">
+        <label><input type="radio" name="status" value="" checked><span>All</span></label>
+        <label><input type="radio" name="status" value="solved"><span>Solved</span></label>
+        <label><input type="radio" name="status" value="open"><span>Open</span></label>
+      </div>
+      <label class="sel"><span>Grid</span>
+        <select name="topology"><option value="">Any</option></select></label>
+      <label class="sel"><span>Chirality</span>
+        <select name="chirality"><option value="">Any</option></select></label>
+      <label class="sel"><span>Needs</span>
+        <select name="needs">
+          <option value="">Anything</option>
+          <option value="human">a human-readable proof</option>
+          <option value="reader">a human reader</option>
+          <option value="formal">a formal proof</option>
+        </select></label>
+      <label class="search"><span class="vh">Search</span>
+        <input type="search" name="q" placeholder="Search titles and summaries"></label>
+    </form>
+    <ol class="list" id="list"></ol>
+    <p class="empty" id="empty" hidden>No result matches these filters.</p>
+  </section>
+
+  <section class="wrap" id="numbers" aria-labelledby="numbers-h">
+    <div class="section-head"><h2 id="numbers-h">Numbers</h2></div>
+    <div class="charts">
+      <figure class="chart" id="chart-bounds">
+        <figcaption><strong>Colors needed, before and after</strong><span>Best known algorithm (upper bound) and best known impossibility (lower bound).</span></figcaption>
+      </figure>
+      <figure class="chart" id="chart-proofs">
+        <figcaption><strong>How each result is checked</strong><span>An empty box is a place where help is welcome.</span></figcaption>
+      </figure>
+      <figure class="chart" id="chart-who">
+        <figcaption><strong>Who did the work</strong><span>Number of results at each point of the scale.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap contribute" id="contribute" aria-labelledby="contribute-h">
+    <div class="section-head"><h2 id="contribute-h">Contribute</h2></div>
+    <div class="cols">
+      <div>
+        <h3>Check a proof</h3>
+        <p>Pick a result whose proof has not been read by a human, read it, and open an issue with what you found. A confirmed reading is worth as much as a new result.</p>
+      </div>
+      <div>
+        <h3>Formalize</h3>
+        <p>Results without a formal proof are listed under <em>Needs: a formal proof</em>. Rocq (with Pactole) and Lean are both welcome.</p>
+      </div>
+      <div>
+        <h3>Add a result</h3>
+        <p>Add a folder under <code>results/</code> with a <code>result.yml</code> and a short README. If an AI agent does the work, point it to <code>AGENTS.md</code> first.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Text under CC BY 4.0, code under MIT. Built from the <code>result.yml</code> files by <code>tools/build_site.py</code>.</p>
+</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

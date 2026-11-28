@@ -1,0 +1,32 @@
+-R . Robots
+-arg -w -arg -deprecated-syntactic-definition
+Model.v
+Algo.v
+Exec.v
+Inv.v
+Sym.v
+Clusters.v
+Check.v
+Graph.v
+Shapes.v
+Leads.v
+Cert_T.v
+Cert_TA9.v
+Cert_TA11.v
+Cert_TA13.v
+Cert_TA15.v
+Cert_TA17.v
+Cert_TA19.v
+Cert_TB5.v
+Cert_TB7.v
+Cert_TB9.v
+Cert_TB11.v
+Cert_TB13.v
+Cert_TB15.v
+Cert_TB17.v
+Cert_TB19.v
+Cert_C.v
+Cert_B.v
+Trips.v
+Main.v
+Assumptions.v

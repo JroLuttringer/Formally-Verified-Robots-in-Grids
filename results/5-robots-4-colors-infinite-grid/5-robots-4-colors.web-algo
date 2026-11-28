@@ -1,0 +1,210 @@
+****** OPTIONS ******
+chirality: false
+visibilityRange: 1
+dimension: 2
+colors: { A: "#e74c3c", B: "#3498db", C: "#2ecc71", D: "#f1c40f" }
+
+****** INITIAL CONFIGURATIONS ******
+default:infinite-grid[60,60,1],-1
+A.
+..
+..
+..
+..
+CA
+.D
+..
+..
+..
+..
+..
+..
+..
+.A
+
+
+****** RULES ******
+
+ .
+.A. -> idle, A
+ .
+
+ .
+AA. -> left, B
+ .
+
+ .
+BA. -> idle, B
+ .
+
+ .
+CA. -> right, A
+ .
+
+ .
+DA. -> idle, A
+ .
+
+ .
+CA. -> back, C
+ A
+
+ .
+DA. -> front, B
+ A
+
+ .
+CA. -> front, A
+ B
+
+ .
+DA. -> front, A
+ C
+
+ .
+DA. -> idle, D
+ D
+
+ .
+DAB -> idle, B
+ .
+
+ .
+.B. -> idle, B
+ .
+
+ .
+AB. -> idle, D
+ .
+
+ .
+BB. -> [back, front], A
+ .
+
+ .
+CB. -> right, A
+ .
+
+ .
+DB. -> left, B
+ .
+
+ .
+CB. -> back, C
+ A
+
+ .
+DB. -> left, D
+ A
+
+ .
+CB. -> back, B
+ B
+
+ .
+DB. -> front, A
+ B
+
+ .
+DB. -> back, D
+ C
+
+ .
+DBC -> left, D
+ .
+
+ .
+.C. -> idle, C
+ .
+
+ .
+AC. -> left, D
+ .
+
+ .
+BC. -> idle, C
+ .
+
+ .
+CC. -> idle, B
+ .
+
+ .
+DC. -> left, B
+ .
+
+ .
+CC. -> right, A
+ A
+
+ .
+DC. -> left, D
+ A
+
+ .
+CC. -> left, D
+ B
+
+ .
+DC. -> left, C
+ B
+
+ .
+DCA -> right, D
+ .
+
+ .
+DCB -> idle, D
+ .
+
+ .
+DCB -> right, D
+ C
+
+ .
+.D. -> idle, A
+ .
+
+ .
+AD. -> idle, C
+ .
+
+ .
+BD. -> right, A
+ .
+
+ .
+CD. -> idle, D
+ .
+
+ .
+DD. -> idle, D
+ .
+
+ .
+CD. -> right, D
+ A
+
+ .
+DD. -> idle, D
+ A
+
+ .
+CD. -> right, C
+ B
+
+ .
+DD. -> idle, C
+ B
+
+ .
+DD. -> front, B
+ C
+
+ .
+DD. -> idle, C
+ D
+
+ .
+DDA -> idle, C
+ .

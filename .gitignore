@@ -1,0 +1,13 @@
+_site/
+__pycache__/
+*.pyc
+*.vo
+*.vok
+*.vos
+*.glob
+.*.aux
+.lia.cache
+Makefile.coq
+Makefile.coq.conf
+*.pkl
+.claude/
