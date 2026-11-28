@@ -57,7 +57,7 @@
         .reduce((t, b) => t + b.before.upper - b.after.upper, 0), 0);
     const items = [
       [n, 'results', ''], [solved, 'solved', ''], [open, 'open problems', ''],
-      [saved('colors'), 'colors saved', 'accent'], [saved('robots'), 'robots saved', 'accent'], [formal, 'formal proofs', ''], [read, 'proofs read by a human so far', ''],
+      [saved('colors'), 'colors saved', 'accent'], [saved('robots'), 'robots saved', 'accent'], [formal, 'formal proofs', ''], [read, 'proofs read by a human', ''],
     ];
     $('#tiles').innerHTML = items.map(([v, l, c]) =>
       '<div class="tile"><div class="n ' + c + '">' + v + '</div><div class="l">' + l + '</div></div>').join('');
