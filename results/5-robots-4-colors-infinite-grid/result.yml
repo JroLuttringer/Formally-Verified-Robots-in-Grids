@@ -35,7 +35,7 @@ ai:
   models: [Claude Opus 5.5]
   tools: [Claude Code, SAT solver (CaDiCaL via PySAT), Rocq 9.1, Pactole]
 people:
-  - name: JroLuttringer
+  - name: Jean-Romain Luttringer
     github: JroLuttringer
     role: prompter
 human_involvement:

@@ -21,7 +21,7 @@
   #v(0.3em)
   #text(11pt)[Synchronous robots, visibility range 1, no chirality]
   #v(0.6em)
-  [author name] #h(1em) · #h(1em) November 2026
+  Jean-Romain Luttringer #h(1em) · #h(1em) November 2026
 ]
 
 #v(1em)

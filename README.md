@@ -1,4 +1,4 @@
-# Luminous robots: results found with AI
+# Formally Verified Robots in Grids
 
 Results on **luminous mobile robots**: small teams of robots on a grid that see only their neighbours and communicate through colored lights (the OBLOT/LUMI model). Each result was found with an AI, and its record says who did what and how it was checked.
 
