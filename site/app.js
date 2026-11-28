@@ -118,11 +118,21 @@
     ].join('');
     return '<li class="item" id="' + esc(r.id) + '"><details><summary>' +
       '<span class="status ' + esc(r.status) + '">' + esc(r.status) + '</span>' +
-      '<div><h3 class="title">' + esc(r.title) + '</h3><p class="summary">' + esc(r.summary) + '</p><div class="chips">' + chips + '</div></div>' +
+      '<div><h3 class="title">' + esc(r.title) + '</h3><p class="summary">' + esc(r.summary) + '</p><div class="chips">' + chips + '</div>' + meta(r) + '</div>' +
       '<div class="bound">' + bound + '</div>' +
       '<div class="proofrow">' + proofrow + '</div>' +
       '<span class="more">Details</span>' +
       '</summary>' + detail(r) + '</details></li>';
+  }
+
+  function meta(r) {
+    const models = (r.ai && r.ai.models) || [];
+    const people = (r.people || []).map((x) => esc(x.name) + (x.role ? ' <span class="role">(' + esc(x.role) + ')</span>' : ''));
+    const parts = [];
+    if (models.length) parts.push('<span>' + esc(models.join(', ')) + '</span>');
+    if (people.length) parts.push('<span>' + people.join(', ') + '</span>');
+    parts.push('<span>' + esc(lab(r.human_involvement.level)) + '</span>');
+    return '<p class="meta">' + parts.join('<i aria-hidden="true">·</i>') + '</p>';
   }
 
   function detail(r) {
