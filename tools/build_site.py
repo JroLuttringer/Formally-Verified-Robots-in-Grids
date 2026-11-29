@@ -112,7 +112,9 @@ def main():
     shutil.rmtree(site, ignore_errors=True)
     shutil.copytree(os.path.join(ROOT, 'site'), site)
     shutil.copytree(os.path.join(ROOT, 'results'), os.path.join(site, 'results'),
-                    ignore=shutil.ignore_patterns('__pycache__', '*.vo', '*.vok', '*.vos', '*.glob', '*.pkl'))
+                    ignore=shutil.ignore_patterns(
+                        '__pycache__', '*.vo', '*.vok', '*.vos', '*.glob', '*.pkl', '.*.aux',
+                        '.lia.cache', '.nia.cache', 'Makefile.coq', 'Makefile.coq.conf', '.Makefile.coq.d'))
     import time
     v = str(int(time.time()))
     idx = os.path.join(site, 'index.html')

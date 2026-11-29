@@ -19,7 +19,7 @@ Robots on a grid, in rounds. In each round every robot looks at its own color an
 | Result | Run the check | Notes |
 |---|---|---|
 | `5-robots-4-colors-infinite-grid` | `python prove_all.py 5-robots-4-colors.web-algo` (about 30 s, ends with `ALL TRIP OBLIGATIONS OK`) | `sim.py` is a plain simulator. The paper sources are in `paper/` (Typst). The Rocq proof is in `coq/` (see `coq/README.md`, built with `bash coq/tools/build.sh`). |
-| `2-robots-2-colors-finite-grid` | `cd tools && python prove_all.py` (about 1 min, ends with `ALL CHECKS PASSED`) | `tools/symeng.py` is a symbolic engine over the grid sizes. |
+| `2-robots-2-colors-finite-grid` | `bash coq/build.sh` (see `coq/README.md` for the Pactole setup) | The Rocq proof covers every rectangle with both sides at least two. `tools/symeng.py` is the older Python proof engine. |
 | `5-robots-3-colors-infinite-grid` | none yet (open) | `search/` holds the SAT-based searches. They need `python-sat`. |
 
 ## Tools
