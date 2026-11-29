@@ -1,6 +1,6 @@
 # Split-v2: 2 robots with 2 colors explore every finite grid
 
-Date: 2026-11-28. Computer-assisted proof. Every computational step is in `tools/prove_all.py`, which runs in about a minute and ends with `ALL CHECKS PASSED` (log: `out/prove_all.log`).
+Date: 2026-11-28. Computer-assisted proof. For the Rocq and Pactole proof, see [coq/README.md](coq/README.md). Every computational step is in `tools/prove_all.py`, which runs in about a minute and ends with `ALL CHECKS PASSED` (log: `out/prove_all.log`).
 
 ## Context
 
@@ -139,7 +139,7 @@ Every grid falls into F, T2, T, or the large case. ∎
 
 ## What this proof rests on
 
-* **Not machine-checked.** This is a computer-assisted proof written in Python, not a proof in Coq or Lean. Its trusted base is:
+* **Python check.** This version of the proof relies on:
   * the simulator and rule table (`fast2.py`), checked against Bramas's own simulator on 4 grids for Split-v2 (3×7, 3×12, 2×9, 10×10);
   * the symbolic engine and the arithmetic module (`symeng.py`, `lia.py`), checked against concrete runs;
   * the hand-proved bounce lemma, checked numerically up to 80;

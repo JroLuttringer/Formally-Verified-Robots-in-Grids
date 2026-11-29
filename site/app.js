@@ -170,6 +170,9 @@
     if (r.simulator_url) links.push('<a class="btn primary" href="' + esc(r.simulator_url) + '" target="_blank" rel="noopener">Run it in the simulator</a>');
     if (r.files && r.files.algorithm) links.push('<a class="btn" href="' + esc(fileUrl(r, r.files.algorithm)) + '">Rules</a>');
     if (p.human_readable.path) links.push('<a class="btn" href="' + esc(fileUrl(r, p.human_readable.path)) + '">Proof</a>');
+    if (p.formal.path && !p.formal.path.endsWith('/')) {
+      links.push('<a class="btn" href="' + esc(fileUrl(r, p.formal.path)) + '">Formal proof</a>');
+    }
     if (REPO) links.push('<a class="btn" href="' + esc(REPO + '/tree/main/results/' + r.id) + '">Folder on GitHub</a>');
     const people = (r.people || []).map((x) => x.name + (x.role ? ' (' + x.role + ')' : '')).join(', ');
     const scale = LEVELS.map((l) => l === r.human_involvement.level ? '<b>' + esc(lab(l)) + '</b>' : esc(lab(l))).join(' · ');
@@ -189,7 +192,8 @@
       '<p style="font-size:13px;color:var(--muted);margin-top:8px">' + scale + '</p>' +
       '<h4>Proofs</h4>' + kv([['human-readable', lab(p.human_readable.status) + (p.human_readable.reviewed_by_human ? ', read by a human' : ', not yet read by a human')],
         ['computer check', lab(p.computer_check.status)], ['run', p.computer_check.command],
-        ['formal', p.formal.status === 'complete' ? p.formal.system + ', axioms: ' + p.formal.axioms : lab(p.formal.status)]]) +
+        ['formal', p.formal.status === 'complete' ? p.formal.system + ', axioms: ' + p.formal.axioms : lab(p.formal.status)],
+        ['run formal proof', p.formal.command]]) +
       '<p style="font-size:13px;color:var(--muted);margin-top:8px">Authors of the original question informed: ' + (r.authors_informed ? 'yes' : 'not yet') + '</p>' +
       '</div></div>';
   }

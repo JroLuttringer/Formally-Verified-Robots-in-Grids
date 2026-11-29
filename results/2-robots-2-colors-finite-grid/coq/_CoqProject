@@ -1,0 +1,18 @@
+-Q . SplitV2
+-arg -w -arg -notation-overridden
+Model.v
+Rules.v
+Compute.v
+Frames.v
+Trajectory.v
+QuarterTurn.v
+TwoRows.v
+Routes.v
+Sweeps.v
+Bounce.v
+Corner.v
+Cycles.v
+PactoleModel.v
+PactoleBridge.v
+PactoleProof.v
+Main.v

@@ -33,8 +33,8 @@ model:
   adversary_rules: 0
 catalog_related: [TCS2023-2-algo-0, TCS2023-2-imp-2]
 ai:
-  models: [Claude Opus 5.5]
-  tools: [Claude Code]
+  models: [Claude Opus 5.5, GPT-6.2]
+  tools: [Claude Code, Codex]
 people:
   - name: Jean-Romain Luttringer
     github: JroLuttringer
@@ -42,7 +42,7 @@ people:
 human_involvement:
   level: ai-only      # human-only | human-led-ai-assisted | joint | ai-led-human-guided | ai-only
   found_by: ai
-  checked_by: [computer]
+  checked_by: [computer, formal-proof]
 proofs:
   human_readable:
     status: sketch
@@ -53,7 +53,11 @@ proofs:
     path: PROOF.md
     command: cd tools && python prove_all.py
   formal:
-    status: none
+    status: complete
+    system: Rocq 9.1 and Pactole
+    axioms: none
+    path: coq/README.md
+    command: bash coq/build.sh
 authors_informed: true
 files:
   algorithm: out/2-robots-2-colors-split-v2.web-algo
@@ -62,4 +66,4 @@ numbers:
   rules: 27
 help_wanted:
   - A full human-readable proof (PROOF.md is a guide to the computer check).
-  - A formal proof in Rocq/Pactole or Lean.
+  - A human review of the Rocq proof.
