@@ -39,6 +39,8 @@ people:
   - name: Jean-Romain Luttringer
     github: JroLuttringer
     role: prompter
+  - name: Quentin Bramas
+    role: prompter
 human_involvement:
   level: ai-only      # human-only | human-led-ai-assisted | joint | ai-led-human-guided | ai-only
   found_by: ai
